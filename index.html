@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventas y Rentabilidad Excel · Demostración</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#173653;font-family:system-ui,Segoe UI,sans-serif}
+header{background:#153653;color:white;padding:24px max(5vw,20px)}header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#c6e2e3}
+main{max-width:1040px;margin:28px auto;padding:0 20px 32px}.tag{display:inline-block;background:#d9f0e5;color:#17634a;border-radius:20px;padding:5px 12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.card,section{background:white;border:1px solid #dbe5e9;border-radius:14px;padding:20px}
+.card small{color:#526579}.card strong{display:block;font-size:25px;margin-top:6px;color:#176b72}
+section{margin-top:18px}h2{font-size:19px;margin:0 0 14px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #e2e9ed}th{background:#e5f3ee}
+label{display:block;margin:12px 0 5px;color:#526579}input{width:100%;padding:10px;border:1px solid #b7cbd2;border-radius:8px;font:inherit}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}output{display:block;margin-top:15px;font-weight:700;color:#17634a}
+footer{font-size:13px;color:#526579;margin-top:20px}.scroll{overflow:auto}
+</style></head><body>
+<header><h1>Ventas y Rentabilidad Excel</h1><p>Panel interno de ventas y rentabilidad por pedido</p></header>
+<main><span class="tag">Demostración · Datos ficticios</span>
+<div class="cards"><div class="card"><small>Ventas del día</small><strong>MX$1,289.00</strong></div>
+<div class="card"><small>Pedidos de ejemplo</small><strong>3</strong></div><div class="card"><small>Utilidad estimada</small><strong>MX$339.00</strong></div></div>
+<section><h2>Detalle de pedidos</h2><div class="scroll"><table><thead><tr><th>Pedido</th><th>SKU</th><th>Venta</th><th>Costos</th><th>Utilidad</th></tr></thead>
+<tbody><tr><td>DEMO-001</td><td>DEMO-A</td><td>MX$599</td><td>MX$420</td><td>MX$179</td></tr>
+<tr><td>DEMO-002</td><td>DEMO-B</td><td>MX$390</td><td>MX$290</td><td>MX$100</td></tr>
+<tr><td>DEMO-003</td><td>DEMO-C</td><td>MX$300</td><td>MX$240</td><td>MX$60</td></tr></tbody></table></div></section>
+<section><h2>Simulador de rentabilidad</h2><p>Modifica los valores para ver la utilidad estimada de un pedido.</p>
+<div class="fields"><div><label for="sale">Venta MXN</label><input id="sale" type="number" min="0" value="599"></div>
+<div><label for="fees">Comisiones y envío</label><input id="fees" type="number" min="0" value="120"></div>
+<div><label for="cost">Costo y otros gastos</label><input id="cost" type="number" min="0" value="300"></div></div>
+<output id="result"></output></section>
+<footer>Esta página es una demostración con datos ficticios. La integración prevista consultará los pedidos autorizados y generará reportes en Excel. No hay conexión activa con una tienda.</footer>
+</main><script>
+function calc(){let s=Number(document.querySelector('#sale').value),f=Number(document.querySelector('#fees').value),c=Number(document.querySelector('#cost').value);document.querySelector('#result').textContent='Utilidad estimada '+(s-f-c).toLocaleString('es-MX',{style:'currency',currency:'MXN'})+(s>0?' · Margen '+((s-f-c)/s*100).toFixed(1)+'%':'')}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
+</script></body></html>
